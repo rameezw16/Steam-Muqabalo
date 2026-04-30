@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — STEAM Muqablo 2026</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f5f5f5; color: #111; }
+
+    /* NAV */
+    nav {
+      background: #0d9b6e;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    nav .brand { color: #fff; font-weight: 800; font-size: 1.1rem; text-decoration: none; }
+    nav .brand span { color: #f5c842; }
+    nav .links { display: flex; gap: 8px; }
+    nav .links a {
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    nav .links a:hover { background: rgba(255,255,255,0.2); }
+    nav .links a.active { background: #f5c842; color: #111; }
+
+    /* HEADER */
+    .header {
+      background: #0d9b6e;
+      color: #fff;
+      text-align: center;
+      padding: 48px 24px;
+    }
+    .header .badge {
+      display: inline-block;
+      color: #f5c842;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .header h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 900; }
+    .header p { color: rgba(255,255,255,0.7); margin-top: 10px; font-size: 0.9rem; max-width: 400px; margin-inline: auto; }
+
+    /* GRID */
+    .gallery-section { padding: 48px 24px; max-width: 1200px; margin: 0 auto; }
+    #gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    #gallery-grid .img-wrap {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ddd;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    #gallery-grid .img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+    #gallery-grid .img-wrap:hover img { transform: scale(1.05); }
+
+    /* LIGHTBOX */
+    #lightbox {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+    #lightbox .close {
+      position: absolute; top: 20px; right: 24px;
+      color: #fff; font-size: 2rem; cursor: pointer;
+      background: none; border: none; line-height: 1;
+    }
+
+    /* EMPTY STATE */
+    .empty {
+      text-align: center;
+      padding: 80px 24px;
+      color: #888;
+    }
+    .empty .icon { font-size: 3rem; margin-bottom: 16px; }
+    .empty h2 { font-size: 1.2rem; color: #555; margin-bottom: 8px; }
+    .empty p { font-size: 0.875rem; line-height: 1.6; max-width: 360px; margin: 0 auto; }
+    .empty code { background: #eee; padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; }
+
+    /* FOOTER */
+    footer {
+      background: #0d9b6e; color: #fff;
+      text-align: center; padding: 32px 24px; margin-top: 32px;
+    }
+    footer p { font-weight: 700; }
+    footer .sub { color: rgba(255,255,255,0.6); font-size: 0.85rem; margin-top: 6px; }
+    footer .hashtag { color: rgba(255,255,255,0.4); font-size: 0.75rem; font-family: monospace; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="brand">STEAM Muqablo <span>2026</span></a>
+  <div class="links">
+    <a href="index.html">About</a>
+    <a href="gallery.html" class="active">Gallery</a>
+  </div>
+</nav>
+
+<div class="header">
+  <div class="badge">#STEAMMuqablo2026</div>
+  <h1>Photo Gallery</h1>
+  <p>Moments from school rounds, student projects, and competition days across Sindh.</p>
+</div>
+
+<div class="gallery-section">
+  <div id="gallery-grid"></div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button class="close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<footer>
+  <p>STEAM Muqablo 2026 — Reimagine Sindh</p>
+  <div class="sub">A flagship competition by the School Education &amp; Literacy Department (SELD), Sindh</div>
+  <div class="hashtag">#STEAMMuqablo2026</div>
+</footer>
+
+<script>
+  // List your image filenames here.
+  // Drop images into the same folder as this file, then add their names below.
+  const images = [
+    "photo1.jpg",
+    "photo2.jpg",
+    "photo3.jpg",
+    "photo4.jpg",
+    "photo5.jpg",
+  ];
+
+  const grid = document.getElementById("gallery-grid");
+
+  if (images.length === 0) {
+    grid.innerHTML = `
+      <div class="empty" style="grid-column:1/-1">
+        <div class="icon">📷</div>
+        <h2>Photos coming soon</h2>
+        <p>
+          Save images from Facebook under <strong>#STEAMMuqablo</strong>,
+          place them in this folder, then add their filenames to the
+          <code>images</code> array in <code>gallery.html</code>.
+        </p>
+      </div>`;
+  } else {
+    images.forEach(src => {
+      const wrap = document.createElement("div");
+      wrap.className = "img-wrap";
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = src;
+      img.loading = "lazy";
+      img.onclick = () => openLightbox(src);
+      wrap.appendChild(img);
+      grid.appendChild(wrap);
+    });
+  }
+
+  function openLightbox(src) {
+    document.getElementById("lightbox-img").src = src;
+    document.getElementById("lightbox").classList.add("open");
+  }
+  function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("open");
+  }
+  document.getElementById("lightbox").addEventListener("click", e => {
+    if (e.target === e.currentTarget) closeLightbox();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeLightbox();
+  });
+</script>
+</body>
+</html>
